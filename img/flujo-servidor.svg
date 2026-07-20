@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220">
+  <rect width="700" height="220" fill="#0a0f1e" rx="8"/>
+  <text x="350" y="22" font-family="Courier New" font-size="11" fill="#3a5a72" text-anchor="middle">FLUJO INTERNO DEL SERVIDOR WEB</text>
+  <defs>
+    <marker id="ar" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#556e8a"/>
+    </marker>
+  </defs>
+  <!-- Solicitud -->
+  <rect x="10" y="88" width="100" height="44" rx="5" fill="#0d1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="60" y="107" font-family="Courier New" font-size="9" fill="#00d4ff" text-anchor="middle">📨 Solicitud</text>
+  <text x="60" y="122" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">entrante</text>
+  <!-- Router -->
+  <rect x="138" y="88" width="100" height="44" rx="5" fill="#0d1a2e" stroke="#1a2e4a" stroke-width="1.5"/>
+  <text x="188" y="107" font-family="Courier New" font-size="9" fill="#e8f4f8" text-anchor="middle">🔀 Router</text>
+  <text x="188" y="122" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">analiza ruta</text>
+  <!-- Estático -->
+  <rect x="276" y="38" width="110" height="44" rx="5" fill="#0d1a2e" stroke="#00ff88" stroke-width="1.5"/>
+  <text x="331" y="57" font-family="Courier New" font-size="9" fill="#00ff88" text-anchor="middle">📄 Estático</text>
+  <text x="331" y="72" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">HTML/CSS/img</text>
+  <!-- Dinámico -->
+  <rect x="276" y="138" width="110" height="44" rx="5" fill="#0d1a2e" stroke="#ff6b35" stroke-width="1.5"/>
+  <text x="331" y="157" font-family="Courier New" font-size="9" fill="#ff6b35" text-anchor="middle">⚙️ Dinámico</text>
+  <text x="331" y="172" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">PHP/Python/JS</text>
+  <!-- BD -->
+  <rect x="416" y="138" width="100" height="44" rx="5" fill="#0d1a2e" stroke="#cc88ff" stroke-width="1.5"/>
+  <text x="466" y="157" font-family="Courier New" font-size="9" fill="#cc88ff" text-anchor="middle">🗃️ Base de</text>
+  <text x="466" y="172" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">datos</text>
+  <!-- Respuesta -->
+  <rect x="546" y="88" width="130" height="44" rx="5" fill="#0d1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="611" y="107" font-family="Courier New" font-size="9" fill="#00d4ff" text-anchor="middle">📤 Respuesta</text>
+  <text x="611" y="122" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">HTTP al cliente</text>
+  <!-- Líneas -->
+  <line x1="112" y1="110" x2="136" y2="110" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="240" y1="98" x2="274" y2="62" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="240" y1="122" x2="274" y2="158" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="388" y1="160" x2="414" y2="160" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="518" y1="160" x2="611" y2="134" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="388" y1="60"  x2="611" y2="88" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="250" y="75"  font-family="Courier New" font-size="8" fill="#00ff88">estático</text>
+  <text x="250" y="138" font-family="Courier New" font-size="8" fill="#ff6b35">dinámico</text>
+  <!-- Leyenda -->
+  <text x="350" y="206" font-family="Courier New" font-size="9" fill="#3a5a72" text-anchor="middle">El servidor decide qué ruta seguir según el tipo de recurso solicitado</text>
+</svg>

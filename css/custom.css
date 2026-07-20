@@ -1,0 +1,305 @@
+/* ============================================================
+   custom.css — Capa propia sobre Bootstrap 5
+   No se modifica ningún archivo del framework.
+   Mantiene la identidad "dark tech / terminal" del sitio original,
+   ajustada para cumplir contraste WCAG AA.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg:            #0a0e1a;
+  --bg-elev:       #101a2c;
+  --bg-elev-2:     #16233a;
+  --borde:         #223350;
+  --cyan:          #22d3ee;
+  --verde:         #34d399;
+  --naranja:       #fb923c;
+  --lila:          #c88bff;
+  --texto:         #e8eef2;
+  --texto-muted:   #9fb3c8;
+  --focus-ring:    #ffd166;
+}
+
+*{ scroll-behavior: smooth; }
+
+body{
+  background-color: var(--bg);
+  color: var(--texto);
+  font-family: 'Barlow', sans-serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, .navbar-brand{
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.01em;
+}
+
+.text-muted{ color: var(--texto-muted) !important; }
+
+a{ color: var(--cyan); }
+a:hover, a:focus{ color: #6fe3f5; }
+
+/* ---------- Enlace "saltar al contenido" (accesibilidad) ---------- */
+.skip-link{
+  position: absolute;
+  top: -3rem;
+  left: 0.5rem;
+  z-index: 2000;
+  background: var(--cyan);
+  color: #06111c;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 6px 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus{
+  top: 0;
+  color: #06111c;
+}
+
+/* ---------- Foco visible en TODO elemento interactivo ---------- */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.accordion-button:focus-visible{
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.form-control:focus,
+.form-select:focus{
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 0.2rem rgba(34,211,238,0.25);
+}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  background-color: rgba(10,14,26,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+}
+.navbar-brand{ color: var(--cyan) !important; font-size: 1.1rem; }
+.navbar-brand .paso-num{ color: var(--texto-muted); font-weight: 400; }
+.nav-link{ color: var(--texto) !important; }
+.nav-link:hover{ color: var(--cyan) !important; }
+.nav-link.active{
+  color: var(--cyan) !important;
+  font-weight: 600;
+  border-bottom: 2px solid var(--cyan);
+}
+
+/* ---------- Hero / encabezado de página ---------- */
+.hero{
+  border-bottom: 1px solid var(--borde);
+  background:
+    radial-gradient(ellipse at top right, rgba(34,211,238,0.08), transparent 60%),
+    var(--bg);
+}
+.paso-badge{
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+}
+.resalte{ color: var(--cyan); }
+
+/* ---------- Tarjetas ---------- */
+.card{
+  background-color: var(--bg-elev);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+}
+.card-title{ color: var(--texto); }
+.card.card-paso .card-num{
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--cyan);
+  font-size: 0.85rem;
+}
+.card.card-paso{ transition: transform .15s ease, border-color .15s ease; }
+.card.card-paso:hover, .card.card-paso:focus-within{
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+.card-naranja{ border-left: 4px solid var(--naranja); }
+.card-verde{ border-left: 4px solid var(--verde); }
+.card-cyan{ border-left: 4px solid var(--cyan); }
+
+/* ---------- Botones: asegurar estado hover/focus visibles ---------- */
+.btn-cyan{
+  background-color: var(--cyan);
+  border-color: var(--cyan);
+  color: #06111c;
+  font-weight: 600;
+}
+.btn-cyan:hover, .btn-cyan:focus{
+  background-color: #6fe3f5;
+  border-color: #6fe3f5;
+  color: #06111c;
+}
+.btn-outline-cyan{
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.btn-outline-cyan:hover, .btn-outline-cyan:focus{
+  background-color: var(--cyan);
+  color: #06111c;
+}
+
+/* ---------- Tablas ---------- */
+.table{
+  --bs-table-bg: var(--bg-elev);
+  --bs-table-color: var(--texto);
+  --bs-table-border-color: var(--borde);
+}
+.table thead th{
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Bloques de código ---------- */
+.bloque-codigo{
+  background: #060a12;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1.1rem 1.3rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.86rem;
+  overflow-x: auto;
+  line-height: 1.9;
+}
+.bloque-codigo .etq{ color: var(--cyan); }
+.bloque-codigo .atr{ color: var(--verde); }
+.bloque-codigo .val{ color: var(--naranja); }
+.bloque-codigo .txt{ color: var(--texto); }
+.bloque-codigo .com{ color: var(--texto-muted); font-style: italic; }
+
+/* ---------- Formularios ---------- */
+.form-control, .form-select{
+  background-color: var(--bg-elev);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+}
+.form-control:focus, .form-select:focus{
+  background-color: var(--bg-elev);
+  color: var(--texto);
+}
+.form-control::placeholder{ color: var(--texto-muted); opacity: 1; }
+.form-label{ font-weight: 600; }
+
+/* ---------- Accordion ---------- */
+.accordion-item{
+  background-color: var(--bg-elev);
+  border: 1px solid var(--borde);
+}
+.accordion-button{
+  background-color: var(--bg-elev);
+  color: var(--texto);
+  font-weight: 600;
+}
+.accordion-button:not(.collapsed){
+  background-color: var(--bg-elev-2);
+  color: var(--cyan);
+  box-shadow: inset 0 -1px 0 var(--borde);
+}
+.accordion-button::after{ filter: invert(1) brightness(1.6); }
+.accordion-body{ color: var(--texto-muted); }
+
+/* ---------- Alerts ---------- */
+.alert-cyan{
+  background-color: rgba(34,211,238,0.10);
+  border: 1px solid rgba(34,211,238,0.35);
+  color: var(--texto);
+}
+.alert-verde{
+  background-color: rgba(52,211,153,0.10);
+  border: 1px solid rgba(52,211,153,0.35);
+  color: var(--texto);
+}
+
+/* ---------- Badges de estado / método HTTP ---------- */
+.badge-get{ background-color: rgba(34,211,238,0.18); color: var(--cyan); border: 1px solid var(--cyan); }
+.badge-post{ background-color: rgba(52,211,153,0.18); color: var(--verde); border: 1px solid var(--verde); }
+.badge-err{ background-color: rgba(251,146,60,0.18); color: var(--naranja); border: 1px solid var(--naranja); }
+
+/* ---------- Figuras ---------- */
+figure.img-esquema{
+  background: var(--bg-elev);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1rem;
+}
+figure.img-esquema img{ max-width: 100%; height: auto; }
+figure.img-esquema figcaption{
+  color: var(--texto-muted);
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+/* ---------- Footer ---------- */
+footer{
+  background-color: var(--bg-elev);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-muted);
+}
+footer a{ color: var(--texto-muted); text-decoration: underline; }
+footer a:hover, footer a:focus{ color: var(--cyan); }
+
+/* ---------- Zona de demo (Paso 5) ---------- */
+.demo-zona{
+  background: #060a12;
+  border: 2px dashed var(--borde);
+  border-radius: 8px;
+  padding: 2rem;
+  position: relative;
+}
+.demo-zona::before{
+  content: "PÁGINA RENDERIZADA";
+  position: absolute;
+  top: -0.65rem;
+  left: 1.2rem;
+  background: #060a12;
+  color: var(--verde);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  padding: 0 0.5rem;
+}
+.etiqueta-demo{
+  display: inline-block;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid var(--borde);
+  border-radius: 3px;
+  color: var(--cyan);
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+.demo-figura{
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+}
+.demo-figura figcaption{
+  font-size: 0.78rem;
+  color: var(--texto-muted);
+  padding: 0.4rem 0.8rem;
+  background: var(--bg-elev);
+}
+.demo-seccion{ margin-top: 1.8rem; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ scroll-behavior: auto !important; transition: none !important; }
+}

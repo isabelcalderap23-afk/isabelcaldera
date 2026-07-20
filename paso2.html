@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paso 2 del proceso web: cómo el navegador arma y envía una solicitud HTTP.">
+  <title>Paso 2 · Solicitud HTTP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegación principal del sitio">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">&lt;<span>proceso</span><span class="paso-num">-web</span>/&gt;</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
+              aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso1.html">① URL</a></li>
+        <li class="nav-item"><a class="nav-link active" href="paso2.html" aria-current="page">② Solicitud HTTP</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso3.html">③ Servidor</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso4.html">④ Respuesta HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso5.html">⑤ Ejemplo práctico</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto y Recursos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido-principal">
+
+    <header class="hero py-5">
+      <div class="container py-4">
+        <span class="badge rounded-pill text-bg-dark border border-secondary paso-badge mb-3">PASO 02 / 05</span>
+        <h1 class="display-6 fw-bold">El navegador arma y envía <span class="resalte">una Solicitud HTTP</span></h1>
+        <p class="col-lg-8 fs-5 text-muted">Ya tiene la IP del servidor. Ahora le manda un mensaje bien estructurado siguiendo las reglas del protocolo HTTP.</p>
+      </div>
+    </header>
+
+    <div class="container py-5">
+
+      <section aria-labelledby="sec-http" class="mb-5">
+        <h2 id="sec-http">¿Qué es HTTP?</h2>
+        <p><strong>HTTP</strong> (HyperText Transfer Protocol) es el protocolo que usan el navegador y el servidor para comunicarse. Define cómo se piden los recursos y cómo se entregan: páginas, imágenes, datos de formularios, todo.</p>
+        <p>Cada conversación HTTP tiene dos momentos: una <em>solicitud</em> (request) que sale del navegador, y una <em>respuesta</em> (response) que llega de vuelta.</p>
+      </section>
+
+      <section aria-labelledby="sec-diagrama" class="mb-5">
+        <h2 id="sec-diagrama">Modelo cliente y servidor</h2>
+        <figure class="img-esquema text-center">
+          <img src="img/cliente-servidor.svg" alt="Diagrama del modelo cliente-servidor: el navegador manda GET y el servidor responde 200 OK con HTML" width="700" height="200" class="img-fluid">
+          <figcaption>Fig. 3 — Solicitud y respuesta HTTP entre cliente y servidor</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="sec-metodos" class="mb-5">
+        <h2 id="sec-metodos">Métodos HTTP principales</h2>
+        <p class="text-muted">El método le indica al servidor qué acción debe realizar. Estos son los que más vas a ver en el desarrollo web:</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <caption>Tabla 2 — Métodos HTTP y cuándo se usan</caption>
+            <thead><tr><th scope="col">Método</th><th scope="col">Descripción</th><th scope="col">Cuándo se usa</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-get">GET</span></td><td>Pide un recurso sin modificarlo</td><td>Cargar una página, imagen o archivo</td></tr>
+              <tr><td><span class="badge badge-post">POST</span></td><td>Manda datos al servidor para crear o procesar algo</td><td>Formularios de registro, login, comentarios</td></tr>
+              <tr><td><span class="badge badge-get">PUT</span></td><td>Reemplaza completamente un recurso existente</td><td>Actualizar un perfil o un documento completo</td></tr>
+              <tr><td><span class="badge badge-err">DELETE</span></td><td>Elimina el recurso indicado en la URL</td><td>Borrar un ítem desde una API REST</td></tr>
+              <tr><td><span class="badge badge-get">HEAD</span></td><td>Igual que GET pero sin devolver el cuerpo</td><td>Comprobar si un recurso existe o fue modificado</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted">Documentación oficial:
+          <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Methods" target="_blank" rel="noopener noreferrer">MDN Web Docs – Métodos HTTP ↗</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="sec-ejemplo" class="mb-5">
+        <h2 id="sec-ejemplo">Así se ve una solicitud de verdad</h2>
+        <p class="text-muted">Esto es lo que el navegador le envía al servidor cuando pides una página. No es magia: es texto plano con un formato muy específico.</p>
+        <div class="bloque-codigo" role="region" aria-label="Ejemplo de cabecera de solicitud HTTP GET">
+          <span class="etq">GET</span> <span class="val">/index.html</span> <span class="atr">HTTP/1.1</span><br>
+          <span class="atr">Host:</span> <span class="txt">www.ejemplo.com</span><br>
+          <span class="atr">User-Agent:</span> <span class="txt">Mozilla/5.0 (Windows NT 10.0)</span><br>
+          <span class="atr">Accept:</span> <span class="txt">text/html,application/xhtml+xml</span><br>
+          <span class="atr">Accept-Language:</span> <span class="txt">es-EC,es;q=0.9</span><br>
+          <span class="atr">Connection:</span> <span class="txt">keep-alive</span><br>
+          <span class="com">// Línea vacía = fin de cabeceras (sin cuerpo en GET)</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-getpost" class="mb-5">
+        <h2 id="sec-getpost">GET vs POST: la diferencia práctica</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card card-cyan h-100"><div class="card-body">
+              <h3 class="h5">GET: los datos van en la URL</h3>
+              <p class="mb-0 text-muted">Todo queda visible en la barra de direcciones. Sirve bien para búsquedas o páginas que quieras guardar como favorito. Para contraseñas, nunca.</p>
+            </div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-naranja h-100"><div class="card-body">
+              <h3 class="h5">POST: los datos van en el cuerpo</h3>
+              <p class="mb-0 text-muted">La información viaja dentro de la solicitud, no en la URL. Es lo que se usa cuando se envían contraseñas, archivos o cualquier dato que no debería quedar en el historial del navegador.</p>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-lista" class="mb-5">
+        <h2 id="sec-lista">Cosas que no hay que olvidar</h2>
+        <ul>
+          <li>HTTP no guarda memoria: cada solicitud es completamente independiente de las anteriores.</li>
+          <li>Las cabeceras transportan metadatos como idioma del usuario, tipo de contenido aceptado y cookies.</li>
+          <li>HTTPS agrega una capa de cifrado TLS encima de HTTP.</li>
+          <li>Nunca uses GET para operaciones que cambien o eliminen datos en el servidor.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sec-form-2" class="mb-5">
+        <h2 id="sec-form-2">Prueba de comprensión — Paso 2</h2>
+        <form action="#" method="post" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="metodo-uso" class="form-label">¿Qué método usarías para enviar un formulario de registro?</label>
+            <select id="metodo-uso" name="metodo-uso" class="form-select">
+              <option value="">— Selecciona un método —</option>
+              <option value="get">GET</option>
+              <option value="post">POST</option>
+              <option value="put">PUT</option>
+              <option value="delete">DELETE</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="diferencia-2" class="form-label">¿Por qué no se deben mandar contraseñas con GET?</label>
+            <textarea id="diferencia-2" name="diferencia-2" class="form-control" rows="3" placeholder="Explica con tus propias palabras..."></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-cyan">Enviar respuesta</button>
+          </div>
+        </form>
+      </section>
+
+      <nav class="d-flex justify-content-between border-top pt-4" style="border-color: var(--borde) !important;" aria-label="Navegación entre pasos">
+        <a href="paso1.html" class="btn btn-outline-cyan">← Paso 1: URL</a>
+        <a href="paso3.html" class="btn btn-outline-cyan">Siguiente: Servidor →</a>
+      </nav>
+
+    </div>
+
+  </main>
+
+  <footer class="py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small">Mini Sitio Educativo · Proceso Web paso a paso · Rediseño con Bootstrap 5 y enfoque en accesibilidad WCAG</p>
+      <p class="mb-0 small"><a href="contacto.html">Contacto y recursos</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

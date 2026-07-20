@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de contacto, recursos externos y preguntas frecuentes sobre el proceso web.">
+  <title>Contacto y Recursos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegación principal del sitio">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">&lt;<span>proceso</span><span class="paso-num">-web</span>/&gt;</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
+              aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso1.html">① URL</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso2.html">② Solicitud HTTP</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso3.html">③ Servidor</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso4.html">④ Respuesta HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso5.html">⑤ Ejemplo práctico</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contacto.html" aria-current="page">Contacto y Recursos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido-principal">
+
+    <header class="hero py-5">
+      <div class="container py-4">
+        <span class="badge rounded-pill text-bg-dark border border-secondary paso-badge mb-3">CONTACTO Y RECURSOS</span>
+        <h1 class="display-6 fw-bold">¿Tienes una <span class="resalte">pregunta</span> sobre el proceso web?</h1>
+        <p class="col-lg-8 fs-5 text-muted">Escríbenos tu consulta o revisa los recursos externos que profundizan en cada uno de los cinco pasos.</p>
+      </div>
+    </header>
+
+    <div class="container py-5">
+
+      <div class="row g-5">
+
+        <div class="col-lg-7">
+          <section aria-labelledby="sec-form-contacto">
+            <h2 id="sec-form-contacto">Formulario de contacto</h2>
+            <p class="text-muted">Todos los campos marcados con <span class="text-danger">*</span> son obligatorios.</p>
+            <form action="#" method="post" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label for="nombre" class="form-label">Nombre completo <span class="text-danger">*</span></label>
+                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Tu nombre" autocomplete="name" required>
+              </div>
+              <div class="col-md-6">
+                <label for="correo" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                <input type="email" id="correo" name="correo" class="form-control" placeholder="tu@correo.com" autocomplete="email" required>
+              </div>
+              <div class="col-12">
+                <label for="tema" class="form-label">Tema de consulta</label>
+                <select id="tema" name="tema" class="form-select">
+                  <option value="">— Selecciona un tema —</option>
+                  <option value="http">Protocolo HTTP</option>
+                  <option value="html">HTML semántico</option>
+                  <option value="servidor">Servidores web</option>
+                  <option value="dns">DNS y URLs</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="mensaje" class="form-label">Mensaje <span class="text-danger">*</span></label>
+                <textarea id="mensaje" name="mensaje" class="form-control" rows="4" placeholder="Escribe tu pregunta o comentario..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-cyan">Enviar consulta</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="col-lg-5">
+          <section aria-labelledby="sec-recursos">
+            <h2 id="sec-recursos">Recursos externos</h2>
+            <div class="d-flex flex-column gap-3">
+              <div class="card card-cyan">
+                <div class="card-body">
+                  <span class="badge badge-get mb-2">MDN</span>
+                  <h3 class="h6">Métodos HTTP</h3>
+                  <p class="text-muted small mb-2">Referencia oficial de los métodos GET, POST, PUT, DELETE y más.</p>
+                  <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Methods" target="_blank" rel="noopener noreferrer" class="small">Ver documentación ↗</a>
+                </div>
+              </div>
+              <div class="card card-verde">
+                <div class="card-body">
+                  <span class="badge badge-post mb-2">MDN</span>
+                  <h3 class="h6">Cómo funciona la Web</h3>
+                  <p class="text-muted small mb-2">Guía completa sobre el ciclo de vida de una petición web.</p>
+                  <a href="https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/How_the_Web_works" target="_blank" rel="noopener noreferrer" class="small">Ver documentación ↗</a>
+                </div>
+              </div>
+              <div class="card card-naranja">
+                <div class="card-body">
+                  <span class="badge badge-err mb-2">W3C</span>
+                  <h3 class="h6">Validador de HTML</h3>
+                  <p class="text-muted small mb-2">Verifica que tu marcado semántico cumpla los estándares.</p>
+                  <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer" class="small">Ir al validador ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section aria-labelledby="sec-faq" class="mt-5">
+        <h2 id="sec-faq" class="mb-4">Preguntas frecuentes</h2>
+        <div class="accordion" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faq-h1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c1" aria-expanded="true" aria-controls="faq-c1">
+                ¿Por qué este sitio usa Bootstrap en vez de CSS propio desde cero?
+              </button>
+            </h3>
+            <div id="faq-c1" class="accordion-collapse collapse show" aria-labelledby="faq-h1" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Bootstrap aporta componentes ya probados en accesibilidad y responsividad (navbar, grid, formularios, acordeón), lo que permite enfocar el trabajo en la reorganización del contenido y en las mejoras de usabilidad en vez de reconstruir cada componente desde cero.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faq-h2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c2" aria-expanded="false" aria-controls="faq-c2">
+                ¿Cómo se garantiza el contraste de color en un sitio con tema oscuro?
+              </button>
+            </h3>
+            <div id="faq-c2" class="accordion-collapse collapse" aria-labelledby="faq-h2" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Todos los pares de texto y fondo del sitio se verificaron con la fórmula de contraste de WCAG 2.1: el texto principal supera 16:1 y los acentos de color (cian, verde, naranja) superan 8:1 sobre el fondo oscuro, muy por encima del mínimo de 4.5:1 exigido para texto normal en nivel AA.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faq-h3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c3" aria-expanded="false" aria-controls="faq-c3">
+                ¿El sitio funciona bien navegando solo con teclado?
+              </button>
+            </h3>
+            <div id="faq-c3" class="accordion-collapse collapse" aria-labelledby="faq-h3" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Sí. Incluye un enlace de "Saltar al contenido principal" al inicio de cada página, un anillo de foco visible y de alto contraste en todos los enlaces, botones y campos de formulario, y un orden de tabulación que sigue la estructura lógica del contenido.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="alert alert-verde mt-5 d-flex align-items-start gap-2" role="note">
+        <span aria-hidden="true">✓</span>
+        <div>
+          Este formulario es una simulación con fines educativos: no envía datos a ningún servidor real.
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small">Mini Sitio Educativo · Proceso Web paso a paso · Rediseño con Bootstrap 5 y enfoque en accesibilidad WCAG</p>
+      <p class="mb-0 small"><a href="contacto.html">Contacto y recursos</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

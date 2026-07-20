@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paso 1 del proceso web: anatomía de una URL y resolución DNS.">
+  <title>Paso 1 · Qué ocurre al ingresar una URL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegación principal del sitio">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">&lt;<span>proceso</span><span class="paso-num">-web</span>/&gt;</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
+              aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active" href="paso1.html" aria-current="page">① URL</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso2.html">② Solicitud HTTP</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso3.html">③ Servidor</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso4.html">④ Respuesta HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso5.html">⑤ Ejemplo práctico</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto y Recursos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido-principal">
+
+    <header class="hero py-5">
+      <div class="container py-4">
+        <span class="badge rounded-pill text-bg-dark border border-secondary paso-badge mb-3">PASO 01 / 05</span>
+        <h1 class="display-6 fw-bold">¿Qué pasa cuando <span class="resalte">escribes una URL</span>?</h1>
+        <p class="col-lg-8 fs-5 text-muted">Antes de que cargue cualquier página, el navegador hace varias cosas invisibles. Todo el proceso arranca en este momento.</p>
+      </div>
+    </header>
+
+    <div class="container py-5">
+
+      <section aria-labelledby="sec-url" class="mb-5">
+        <h2 id="sec-url">Anatomía de una URL</h2>
+        <p>Una <strong>URL</strong> (Uniform Resource Locator) es la dirección de un recurso en internet. No es texto al azar: cada parte tiene una función concreta y bien definida.</p>
+        <figure class="img-esquema text-center">
+          <img src="img/url-anatomia.svg" alt="Partes de una URL: protocolo, separador, dominio, ruta, parámetro y ancla" width="700" height="130" class="img-fluid">
+          <figcaption>Fig. 1 — Cada segmento de la URL le indica al navegador dónde ir y qué buscar</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="sec-flujo" class="mb-5">
+        <h2 id="sec-flujo">Lo primero que hace el navegador: DNS</h2>
+        <p>Al presionar Enter, el navegador aún no sabe a qué computadora conectarse. Tiene que traducir el nombre del dominio a una dirección IP numérica. Eso lo hace el <strong>DNS</strong> (Domain Name System), que funciona como una agenda de contactos gigante de internet.</p>
+        <figure class="img-esquema text-center">
+          <img src="img/dns-flujo.svg" alt="Flujo de resolución DNS: usuario escribe URL, caché local, servidor DNS, IP obtenida, conexión TCP" width="700" height="180" class="img-fluid">
+          <figcaption>Fig. 2 — Pasos de la resolución DNS antes de conectarse al servidor</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="sec-tabla" class="mb-5">
+        <h2 id="sec-tabla">Tipos de URL que vas a encontrar</h2>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <caption>Tabla 1 — Formatos de URL más comunes</caption>
+            <thead>
+              <tr><th scope="col">Tipo</th><th scope="col">Ejemplo</th><th scope="col">Qué la diferencia</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Absoluta</td><td><code>https://sitio.com/pagina</code></td><td>Lleva protocolo, dominio y ruta completa</td></tr>
+              <tr><td>Relativa</td><td><code>./pagina2.html</code></td><td>Se calcula desde la ubicación actual del archivo</td></tr>
+              <tr><td>Con parámetros</td><td><code>https://sitio.com/?tema=http</code></td><td>Manda información extra al servidor dentro de la URL</td></tr>
+              <tr><td>Con ancla</td><td><code>https://sitio.com/page#sec2</code></td><td>Lleva al navegador directo a una sección específica</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-dato" class="mb-5">
+        <h2 id="sec-dato">Algo importante sobre los protocolos</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card card-cyan h-100"><div class="card-body">
+              <h3 class="h5">¿HTTP o HTTPS?</h3>
+              <p class="mb-0 text-muted">La <strong>S</strong> final indica que la comunicación va cifrada con TLS/SSL. Cualquier dato enviado entre el navegador y el servidor viaja encriptado, así que contraseñas, formularios y datos personales no pueden ser leídos si alguien los intercepta.</p>
+            </div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-naranja h-100"><div class="card-body">
+              <h3 class="h5">¿Cuánto tarda todo esto?</h3>
+              <p class="mb-0 text-muted">La resolución DNS más el establecimiento de la conexión suele completarse en <strong>menos de 100&nbsp;ms</strong>. Tan rápido que el usuario no se da cuenta de que pasó algo.</p>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-resumen" class="mb-5">
+        <h2 id="sec-resumen">¿Qué pasó en este paso?</h2>
+        <ol>
+          <li>El usuario escribe una URL en la barra de direcciones del navegador.</li>
+          <li>El navegador revisa si ya tiene la IP guardada en su caché local.</li>
+          <li>Si no la tiene, le consulta al servidor DNS más cercano.</li>
+          <li>El DNS devuelve la dirección IP que corresponde a ese dominio.</li>
+          <li>Con esa IP, el navegador abre una conexión TCP hacia el servidor.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="sec-form-1" class="mb-5">
+        <h2 id="sec-form-1">¿Entendiste el paso 1?</h2>
+        <p class="text-muted">Pon a prueba tu comprensión con esta mini autoevaluación:</p>
+        <form action="#" method="get" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="concepto1" class="form-label">¿Para qué sirve el DNS?</label>
+            <input type="text" id="concepto1" name="concepto1" class="form-control" placeholder="Escribe tu respuesta...">
+          </div>
+          <div class="col-12">
+            <label for="protocolo1" class="form-label">¿Qué diferencia hay entre HTTP y HTTPS?</label>
+            <input type="text" id="protocolo1" name="protocolo1" class="form-control" placeholder="Tu respuesta aquí...">
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-cyan">Verificar respuestas</button>
+          </div>
+        </form>
+      </section>
+
+      <nav class="d-flex justify-content-between border-top pt-4" style="border-color: var(--borde) !important;" aria-label="Navegación entre pasos">
+        <span class="text-muted">Inicio del recorrido</span>
+        <a href="paso2.html" class="btn btn-outline-cyan">Siguiente: Solicitud HTTP →</a>
+      </nav>
+
+    </div>
+
+  </main>
+
+  <footer class="py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small">Mini Sitio Educativo · Proceso Web paso a paso · Rediseño con Bootstrap 5 y enfoque en accesibilidad WCAG</p>
+      <p class="mb-0 small"><a href="contacto.html">Contacto y recursos</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

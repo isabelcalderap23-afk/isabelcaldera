@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 130" width="700" height="130">
+  <rect width="700" height="130" fill="#0a0f1e" rx="8"/>
+  <!-- Barra de direcciones simulada -->
+  <rect x="20" y="16" width="660" height="36" rx="18" fill="#0d1a2e" stroke="#1a2e4a" stroke-width="1.5"/>
+  <circle cx="44" cy="34" r="6" fill="#ff5f57"/>
+  <circle cx="62" cy="34" r="6" fill="#febc2e"/>
+  <circle cx="80" cy="34" r="6" fill="#28c840"/>
+  <!-- URL -->
+  <text x="100" y="39" font-family="Courier New" font-size="13" fill="#e8f4f8">
+    <tspan fill="#00d4ff">https</tspan><tspan fill="#6a8fa8">://</tspan><tspan fill="#00ff88">www.ejemplo.com</tspan><tspan fill="#ffcc00">/ruta/pagina</tspan><tspan fill="#cc88ff">?q=web</tspan><tspan fill="#ff6b35">#sec</tspan>
+  </text>
+  <!-- líneas señaladoras -->
+  <line x1="115" y1="54" x2="115" y2="72" stroke="#00d4ff" stroke-width="1.5"/>
+  <line x1="215" y1="54" x2="215" y2="72" stroke="#6a8fa8" stroke-width="1.5"/>
+  <line x1="365" y1="54" x2="365" y2="72" stroke="#00ff88" stroke-width="1.5"/>
+  <line x1="485" y1="54" x2="485" y2="72" stroke="#ffcc00" stroke-width="1.5"/>
+  <line x1="560" y1="54" x2="560" y2="72" stroke="#cc88ff" stroke-width="1.5"/>
+  <line x1="625" y1="54" x2="625" y2="72" stroke="#ff6b35" stroke-width="1.5"/>
+  <!-- etiquetas -->
+  <text x="80"  y="88" font-family="Courier New" font-size="10" fill="#00d4ff">Protocolo</text>
+  <text x="185" y="88" font-family="Courier New" font-size="10" fill="#6a8fa8">Separador</text>
+  <text x="330" y="88" font-family="Courier New" font-size="10" fill="#00ff88">Dominio</text>
+  <text x="460" y="88" font-family="Courier New" font-size="10" fill="#ffcc00">Ruta</text>
+  <text x="535" y="88" font-family="Courier New" font-size="10" fill="#cc88ff">Parámetro</text>
+  <text x="605" y="88" font-family="Courier New" font-size="10" fill="#ff6b35">Ancla</text>
+  <!-- leyenda -->
+  <text x="350" y="115" font-family="Courier New" font-size="9" fill="#3a5a72" text-anchor="middle">Cada parte le indica al navegador DÓNDE ir y QUÉ buscar</text>
+</svg>

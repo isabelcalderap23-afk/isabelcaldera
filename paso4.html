@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paso 4 del proceso web: cómo el navegador renderiza el HTML5 usando etiquetas semánticas.">
+  <title>Paso 4 · Respuesta y Renderizado HTML5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegación principal del sitio">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">&lt;<span>proceso</span><span class="paso-num">-web</span>/&gt;</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
+              aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso1.html">① URL</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso2.html">② Solicitud HTTP</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso3.html">③ Servidor</a></li>
+        <li class="nav-item"><a class="nav-link active" href="paso4.html" aria-current="page">④ Respuesta HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="paso5.html">⑤ Ejemplo práctico</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto y Recursos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido-principal">
+
+    <header class="hero py-5">
+      <div class="container py-4">
+        <span class="badge rounded-pill text-bg-dark border border-secondary paso-badge mb-3">PASO 04 / 05</span>
+        <h1 class="display-6 fw-bold">El navegador lee el <span class="resalte">HTML5 y lo renderiza</span></h1>
+        <p class="col-lg-8 fs-5 text-muted">El navegador recibe el texto HTML y lo transforma en la página visible. Para eso construye dos estructuras internas: el DOM y el CSSOM.</p>
+      </div>
+    </header>
+
+    <div class="container py-5">
+
+      <section aria-labelledby="sec-render" class="mb-5">
+        <h2 id="sec-render">Del texto crudo a la pantalla</h2>
+        <p>El motor de renderizado del navegador sigue siempre los mismos pasos, en el mismo orden. No hay atajos:</p>
+        <figure class="img-esquema text-center">
+          <img src="img/dom-renderizado.svg" alt="Pipeline de renderizado del navegador: HTML recibido, DOM, CSSOM, Render Tree, Layout, Paint y Composite" width="700" height="200" class="img-fluid">
+          <figcaption>Fig. 5 — El navegador repite estos 6 pasos cada vez que carga una página</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="sec-semantica" class="mb-5">
+        <h2 id="sec-semantica">HTML5 semántico: etiquetas con significado real</h2>
+        <p>Las etiquetas semánticas van más allá de estructurar visualmente la página. Le comunican a navegadores, buscadores y tecnologías asistivas <em>qué tipo de contenido</em> hay en cada bloque.</p>
+        <figure class="img-esquema text-center">
+          <img src="img/semantica-layout.svg" alt="Esquema de distribución de etiquetas semánticas HTML5: header, nav, main con article y section, aside y footer" width="600" height="360" class="img-fluid">
+          <figcaption>Fig. 6 — Distribución típica de etiquetas semánticas en una página web</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="sec-tabla-sem" class="mb-5">
+        <h2 id="sec-tabla-sem">Etiquetas semánticas y para qué sirven</h2>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <caption>Tabla 4 — Principales etiquetas semánticas de HTML5</caption>
+            <thead><tr><th scope="col">Etiqueta</th><th scope="col">Qué representa</th><th scope="col">Por qué importa</th></tr></thead>
+            <tbody>
+              <tr><td><code>&lt;header&gt;</code></td><td>Encabezado de la página o una sección</td><td>Identifica el banner o título principal</td></tr>
+              <tr><td><code>&lt;nav&gt;</code></td><td>Bloque de enlaces de navegación</td><td>Los lectores de pantalla pueden saltar directo a ella</td></tr>
+              <tr><td><code>&lt;main&gt;</code></td><td>El contenido central y único de la página</td><td>Solo debe haber uno por página</td></tr>
+              <tr><td><code>&lt;article&gt;</code></td><td>Contenido independiente que puede leerse solo</td><td>Ideal para entradas de blog, noticias o tarjetas</td></tr>
+              <tr><td><code>&lt;section&gt;</code></td><td>Agrupación de contenido por tema</td><td>Debe acompañarse de un encabezado h2</td></tr>
+              <tr><td><code>&lt;aside&gt;</code></td><td>Contenido relacionado pero secundario</td><td>Barras laterales, notas al margen</td></tr>
+              <tr><td><code>&lt;footer&gt;</code></td><td>Pie de la página o de una sección</td><td>Datos de autoría, contacto, copyright</td></tr>
+              <tr><td><code>&lt;figure&gt;</code> y <code>&lt;figcaption&gt;</code></td><td>Imagen o media con su descripción</td><td>Asocia el texto descriptivo al elemento visual</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-codigo-html" class="mb-5">
+        <h2 id="sec-codigo-html">Estructura semántica en código</h2>
+        <p class="text-muted">Así luce un documento HTML5 bien armado. Es la base de cualquier página moderna que respete los estándares:</p>
+        <div class="bloque-codigo" role="region" aria-label="Ejemplo de estructura HTML5 semántica completa">
+          <span class="com">&lt;!-- Estructura semántica HTML5 --&gt;</span><br>
+          <span class="etq">&lt;!DOCTYPE html&gt;</span><br>
+          <span class="etq">&lt;html</span> <span class="atr">lang=</span><span class="val">"es"</span><span class="etq">&gt;</span><br>
+          &nbsp;&nbsp;<span class="etq">&lt;head&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;meta</span> <span class="atr">charset=</span><span class="val">"UTF-8"</span><span class="etq"> /&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;title&gt;</span><span class="txt">Mi Página</span><span class="etq">&lt;/title&gt;</span><br>
+          &nbsp;&nbsp;<span class="etq">&lt;/head&gt;</span><br>
+          &nbsp;&nbsp;<span class="etq">&lt;body&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;header&gt;</span><span class="txt">Logo y nombre del sitio</span><span class="etq">&lt;/header&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;nav&gt;</span><span class="txt">Menú principal</span><span class="etq">&lt;/nav&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;main&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;article&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;h1&gt;</span><span class="txt">Título principal</span><span class="etq">&lt;/h1&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;section&gt;</span><span class="txt">Sección de contenido</span><span class="etq">&lt;/section&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;/article&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;aside&gt;</span><span class="txt">Contenido complementario</span><span class="etq">&lt;/aside&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;/main&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="etq">&lt;footer&gt;</span><span class="txt">2026 Mi Sitio</span><span class="etq">&lt;/footer&gt;</span><br>
+          &nbsp;&nbsp;<span class="etq">&lt;/body&gt;</span><br>
+          <span class="etq">&lt;/html&gt;</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-beneficios" class="mb-5">
+        <h2 id="sec-beneficios">¿Por qué molestarse con la semántica?</h2>
+        <ul>
+          <li><strong>Accesibilidad:</strong> los lectores de pantalla navegan por regiones semánticas. Sin ellas, una persona con discapacidad visual tiene que escuchar toda la página de corrido.</li>
+          <li><strong>SEO:</strong> Google le da más peso al contenido dentro de article y main que al metido en divs sin contexto.</li>
+          <li><strong>Mantenimiento:</strong> cuando alguien más entra al código, entiende la estructura sin necesidad de leer todo el CSS.</li>
+          <li><strong>Estándares:</strong> el W3C y el WHATWG definen estas etiquetas. Seguirlas garantiza compatibilidad futura.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sec-form-4" class="mb-5">
+        <h2 id="sec-form-4">Prueba de comprensión — Paso 4</h2>
+        <form action="#" method="post" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="etiqueta-main" class="form-label">¿Cuántos elementos main puede haber por página?</label>
+            <select id="etiqueta-main" name="etiqueta-main" class="form-select">
+              <option value="">— Selecciona —</option>
+              <option value="uno">Uno solo</option>
+              <option value="dos">Dos como máximo</option>
+              <option value="varios">Los que se necesiten</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="semantica-seo" class="form-label">¿En qué se beneficia el SEO al usar etiquetas semánticas?</label>
+            <textarea id="semantica-seo" name="semantica-seo" class="form-control" rows="3" placeholder="Tu respuesta..."></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-cyan">Enviar respuesta</button>
+          </div>
+        </form>
+      </section>
+
+      <nav class="d-flex justify-content-between border-top pt-4" style="border-color: var(--borde) !important;" aria-label="Navegación entre pasos">
+        <a href="paso3.html" class="btn btn-outline-cyan">← Paso 3: Servidor</a>
+        <a href="paso5.html" class="btn btn-outline-cyan">Siguiente: Ejemplo práctico →</a>
+      </nav>
+
+    </div>
+
+  </main>
+
+  <footer class="py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small">Mini Sitio Educativo · Proceso Web paso a paso · Rediseño con Bootstrap 5 y enfoque en accesibilidad WCAG</p>
+      <p class="mb-0 small"><a href="contacto.html">Contacto y recursos</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

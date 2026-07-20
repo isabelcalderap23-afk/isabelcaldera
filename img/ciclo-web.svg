@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 160" width="700" height="160">
+  <rect width="700" height="160" fill="#0d1f3c" rx="8"/>
+  <text x="350" y="20" font-family="Courier New" font-size="10" fill="#3a5a72" text-anchor="middle">CICLO COMPLETO DEL PROCESO WEB</text>
+  <defs>
+    <marker id="ac" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#556e8a"/>
+    </marker>
+  </defs>
+  <rect x="10"  y="45" width="100" height="65" rx="5" fill="#071020" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="60"  y="72" font-family="Courier New" font-size="16" text-anchor="middle">🖥️</text>
+  <text x="60"  y="90" font-family="Courier New" font-size="8" fill="#8bb8cc" text-anchor="middle">Usuario</text>
+  <text x="60"  y="103" font-family="Courier New" font-size="8" fill="#00d4ff" text-anchor="middle">escribe URL</text>
+
+  <rect x="130" y="45" width="100" height="65" rx="5" fill="#071020" stroke="#00ff88" stroke-width="1.5"/>
+  <text x="180" y="72" font-family="Courier New" font-size="16" text-anchor="middle">📡</text>
+  <text x="180" y="90" font-family="Courier New" font-size="8" fill="#8bb8cc" text-anchor="middle">DNS</text>
+  <text x="180" y="103" font-family="Courier New" font-size="8" fill="#00ff88" text-anchor="middle">resuelve IP</text>
+
+  <rect x="250" y="45" width="100" height="65" rx="5" fill="#071020" stroke="#ff6b35" stroke-width="1.5"/>
+  <text x="300" y="72" font-family="Courier New" font-size="16" text-anchor="middle">📤</text>
+  <text x="300" y="90" font-family="Courier New" font-size="8" fill="#8bb8cc" text-anchor="middle">Solicitud</text>
+  <text x="300" y="103" font-family="Courier New" font-size="8" fill="#ff6b35" text-anchor="middle">GET / POST</text>
+
+  <rect x="370" y="45" width="100" height="65" rx="5" fill="#071020" stroke="#cc88ff" stroke-width="1.5"/>
+  <text x="420" y="72" font-family="Courier New" font-size="16" text-anchor="middle">🗄️</text>
+  <text x="420" y="90" font-family="Courier New" font-size="8" fill="#8bb8cc" text-anchor="middle">Servidor</text>
+  <text x="420" y="103" font-family="Courier New" font-size="8" fill="#cc88ff" text-anchor="middle">procesa</text>
+
+  <rect x="490" y="45" width="100" height="65" rx="5" fill="#071020" stroke="#ffcc00" stroke-width="1.5"/>
+  <text x="540" y="72" font-family="Courier New" font-size="16" text-anchor="middle">📨</text>
+  <text x="540" y="90" font-family="Courier New" font-size="8" fill="#8bb8cc" text-anchor="middle">Respuesta</text>
+  <text x="540" y="103" font-family="Courier New" font-size="8" fill="#ffcc00" text-anchor="middle">200 OK</text>
+
+  <rect x="610" y="45" width="80" height="65" rx="5" fill="#071020" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="650" y="72" font-family="Courier New" font-size="16" text-anchor="middle">🖼️</text>
+  <text x="650" y="90" font-family="Courier New" font-size="8" fill="#8bb8cc" text-anchor="middle">Render</text>
+  <text x="650" y="103" font-family="Courier New" font-size="8" fill="#00d4ff" text-anchor="middle">HTML/CSS</text>
+
+  <line x1="112" y1="77" x2="128" y2="77" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="232" y1="77" x2="248" y2="77" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="352" y1="77" x2="368" y2="77" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="472" y1="77" x2="488" y2="77" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="592" y1="77" x2="608" y2="77" stroke="#556e8a" stroke-width="1.5" marker-end="url(#ac)"/>
+
+  <text x="350" y="148" font-family="Courier New" font-size="8" fill="#3a5a72" text-anchor="middle">Desde que el usuario teclea hasta que ve la página — todo en fracciones de segundo</text>
+</svg>

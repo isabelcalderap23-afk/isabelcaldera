@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#0a0f1e" rx="8"/>
+  <text x="300" y="18" font-family="Courier New" font-size="10" fill="#3a5a72" text-anchor="middle">ETIQUETAS SEMÁNTICAS HTML5 — distribución en página</text>
+  <!-- Header -->
+  <rect x="20" y="28" width="560" height="50" rx="5" fill="#0d1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="300" y="59" font-family="Courier New" font-size="12" fill="#00d4ff" text-anchor="middle">&lt;header&gt; — Encabezado del sitio / sección</text>
+  <!-- Nav -->
+  <rect x="20" y="90" width="560" height="36" rx="5" fill="#0d1a2e" stroke="#00ff88" stroke-width="1.5"/>
+  <text x="300" y="114" font-family="Courier New" font-size="12" fill="#00ff88" text-anchor="middle">&lt;nav&gt; — Menú de navegación principal</text>
+  <!-- Main -->
+  <rect x="20" y="138" width="385" height="150" rx="5" fill="#0d1a2e" stroke="#8bb8cc" stroke-width="1.5"/>
+  <text x="212" y="158" font-family="Courier New" font-size="11" fill="#8bb8cc" text-anchor="middle">&lt;main&gt;</text>
+  <rect x="35" y="165" width="355" height="110" rx="4" fill="#071020" stroke="#556e8a" stroke-width="1"/>
+  <text x="212" y="183" font-family="Courier New" font-size="10" fill="#556e8a" text-anchor="middle">&lt;article&gt;</text>
+  <rect x="50" y="190" width="148" height="72" rx="3" fill="#0a1a2e" stroke="#3a5a72" stroke-width="1"/>
+  <text x="124" y="230" font-family="Courier New" font-size="9" fill="#3a5a72" text-anchor="middle">&lt;section&gt;</text>
+  <rect x="212" y="190" width="163" height="72" rx="3" fill="#0a1a2e" stroke="#3a5a72" stroke-width="1"/>
+  <text x="293" y="230" font-family="Courier New" font-size="9" fill="#3a5a72" text-anchor="middle">&lt;figure&gt;</text>
+  <!-- Aside -->
+  <rect x="418" y="138" width="162" height="150" rx="5" fill="#0d1a2e" stroke="#ff6b35" stroke-width="1.5"/>
+  <text x="499" y="218" font-family="Courier New" font-size="11" fill="#ff6b35" text-anchor="middle">&lt;aside&gt;</text>
+  <text x="499" y="236" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">Contenido</text>
+  <text x="499" y="252" font-family="Courier New" font-size="9" fill="#8bb8cc" text-anchor="middle">relacionado</text>
+  <!-- Footer -->
+  <rect x="20" y="300" width="560" height="44" rx="5" fill="#0d1a2e" stroke="#556e8a" stroke-width="1.5"/>
+  <text x="300" y="327" font-family="Courier New" font-size="12" fill="#556e8a" text-anchor="middle">&lt;footer&gt; — Pie de página</text>
+  <!-- Leyenda -->
+  <text x="300" y="358" font-family="Courier New" font-size="8" fill="#3a5a72" text-anchor="middle">La semántica no es solo visual: le dice al navegador QUÉ es cada parte</text>
+</svg>
